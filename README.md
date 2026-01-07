@@ -38,6 +38,15 @@ The landing page includes:
 
 ## 🛠️ Development
 
+### Important Note
+
+This landing page uses Tailwind CSS via CDN (`https://cdn.tailwindcss.com`). The page is fully functional and will display correctly when:
+- Deployed to any web hosting service (GitHub Pages, Netlify, Vercel, etc.)
+- Opened in a browser with internet access
+- Served through a local web server with internet connectivity
+
+If you're testing in an environment with restricted internet access, the styles may not load, but the HTML structure and content are complete and semantic.
+
 ### Local Development
 
 Simply open `index.html` in your web browser:
