@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sourceplane - Git-native platform control plane for cloud-native teams. Design and evolve your platforms using Git as the source of truth.">
+    <meta name="keywords" content="platform engineering, git-native, cloud-native, platform control plane, infrastructure as code">
+    <title>Sourceplane - Git-Native Platform Control Plane</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        dark: {
+                            950: '#020617',
+                            900: '#0f172a',
+                            800: '#1e293b',
+                            700: '#334155',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom styles for enhanced visual effects */
+        .gradient-text {
+            background: linear-gradient(135deg, #0ea5e9 0%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #0c4a6e 0%, #075985 50%, #0369a1 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(14, 165, 233, 0.2), 0 10px 10px -5px rgba(14, 165, 233, 0.1);
+        }
+        
+        /* Grid background effect */
+        .grid-bg {
+            background-image: 
+                linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+    </style>
+</head>
+<body class="dark bg-dark-950 text-gray-100 antialiased">
+    
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-dark-900/80 backdrop-blur-md border-b border-dark-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="#" class="flex items-center space-x-2">
+                        <svg class="w-8 h-8 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        <span class="text-xl font-bold">Sourceplane</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#features" class="text-gray-300 hover:text-primary-400 transition-colors">Features</a>
+                    <a href="#how-it-works" class="text-gray-300 hover:text-primary-400 transition-colors">How It Works</a>
+                    <a href="#benefits" class="text-gray-300 hover:text-primary-400 transition-colors">Benefits</a>
+                    <a href="#docs" class="text-gray-300 hover:text-primary-400 transition-colors">Docs</a>
+                    <a href="#get-started" class="px-4 py-2 bg-primary-600 hover:bg-primary-500 text-white rounded-lg transition-colors font-medium">
+                        Get Started
+                    </a>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <button id="mobile-menu-button" class="md:hidden text-gray-300 hover:text-white focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dark-800 border-t border-dark-700">
+            <div class="px-4 py-3 space-y-3">
+                <a href="#features" class="block text-gray-300 hover:text-primary-400 transition-colors">Features</a>
+                <a href="#how-it-works" class="block text-gray-300 hover:text-primary-400 transition-colors">How It Works</a>
+                <a href="#benefits" class="block text-gray-300 hover:text-primary-400 transition-colors">Benefits</a>
+                <a href="#docs" class="block text-gray-300 hover:text-primary-400 transition-colors">Docs</a>
+                <a href="#get-started" class="block px-4 py-2 bg-primary-600 hover:bg-primary-500 text-white rounded-lg transition-colors font-medium text-center">
+                    Get Started
+                </a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <!-- Background effects -->
+        <div class="absolute inset-0 grid-bg opacity-30"></div>
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-primary-600/10 rounded-full blur-3xl"></div>
+        
+        <div class="relative max-w-7xl mx-auto">
+            <div class="text-center max-w-4xl mx-auto">
+                <div class="mb-6">
+                    <span class="inline-flex items-center px-4 py-2 rounded-full bg-primary-900/30 border border-primary-700/50 text-primary-300 text-sm font-medium">
+                        <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                        </svg>
+                        Git-Native Platform Engineering
+                    </span>
+                </div>
+                
+                <h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
+                    Platform Control Plane
+                    <span class="block gradient-text mt-2">Built on Git</span>
+                </h1>
+                
+                <p class="text-xl sm:text-2xl text-gray-400 mb-10 leading-relaxed">
+                    Design, evolve, and manage cloud-native platforms using Git repositories as your single source of truth. 
+                    Built for platform engineering teams who value transparency, version control, and collaboration.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a href="#get-started" class="w-full sm:w-auto px-8 py-4 bg-primary-600 hover:bg-primary-500 text-white rounded-lg font-semibold text-lg transition-all transform hover:scale-105 shadow-lg shadow-primary-900/50">
+                        Get Started Free
+                    </a>
+                    <a href="#how-it-works" class="w-full sm:w-auto px-8 py-4 bg-dark-800 hover:bg-dark-700 text-white border border-dark-700 hover:border-primary-700 rounded-lg font-semibold text-lg transition-all">
+                        Learn More
+                    </a>
+                </div>
+                
+                <div class="mt-12 flex items-center justify-center gap-8 text-sm text-gray-500">
+                    <div class="flex items-center gap-2">
+                        <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        <span>No vendor lock-in</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        <span>100% GitOps</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        <span>Enterprise-ready</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Features Section -->
+    <section id="features" class="py-20 px-4 sm:px-6 lg:px-8 bg-dark-900/50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl sm:text-5xl font-bold mb-4">
+                    Everything You Need for
+                    <span class="gradient-text">Platform Engineering</span>
+                </h2>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                    Powerful features designed for modern platform teams building and scaling cloud-native infrastructure.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="card-hover bg-dark-800 border border-dark-700 rounded-xl p-8">
+                    <div class="w-12 h-12 bg-primary-900/30 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Git as Source of Truth</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Manage your entire platform configuration in Git repositories. Version control, audit trails, and collaborative workflows built-in.
+                    </p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="card-hover bg-dark-800 border border-dark-700 rounded-xl p-8">
+                    <div class="w-12 h-12 bg-primary-900/30 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Multi-Cloud Native</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Deploy and manage platforms across AWS, Azure, GCP, and on-premises infrastructure with unified workflows.
+                    </p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="card-hover bg-dark-800 border border-dark-700 rounded-xl p-8">
+                    <div class="w-12 h-12 bg-primary-900/30 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Policy as Code</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Enforce compliance, security, and best practices through declarative policies stored alongside your infrastructure code.
+                    </p>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="card-hover bg-dark-800 border border-dark-700 rounded-xl p-8">
+                    <div class="w-12 h-12 bg-primary-900/30 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Automated Workflows</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        CI/CD pipelines automatically sync your platform state with Git commits. Changes are validated, tested, and applied seamlessly.
+                    </p>
+                </div>
+                
+                <!-- Feature 5 -->
+                <div class="card-hover bg-dark-800 border border-dark-700 rounded-xl p-8">
+                    <div class="w-12 h-12 bg-primary-900/30 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Team Collaboration</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Built-in code review workflows, RBAC, and approval gates ensure safe collaboration across platform teams.
+                    </p>
+                </div>
+                
+                <!-- Feature 6 -->
+                <div class="card-hover bg-dark-800 border border-dark-700 rounded-xl p-8">
+                    <div class="w-12 h-12 bg-primary-900/30 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Observability Built-In</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Track platform health, drift detection, and deployment history with comprehensive dashboards and alerts.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl sm:text-5xl font-bold mb-4">
+                    Simple, Powerful <span class="gradient-text">GitOps Workflow</span>
+                </h2>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                    Three steps to modern platform engineering with Sourceplane.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Step 1 -->
+                <div class="relative">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0">
+                            <div class="w-12 h-12 bg-primary-600 rounded-full flex items-center justify-center text-white font-bold text-xl">
+                                1
+                            </div>
+                        </div>
+                        <div class="ml-6">
+                            <h3 class="text-2xl font-bold mb-3">Define Your Platform</h3>
+                            <p class="text-gray-400 leading-relaxed">
+                                Create declarative configurations for your infrastructure, services, and policies in Git repositories. Use familiar tools like Terraform, Kubernetes manifests, or Helm charts.
+                            </p>
+                            <div class="mt-4 p-4 bg-dark-800 rounded-lg border border-dark-700">
+                                <code class="text-sm text-primary-300">
+                                    <span class="text-gray-500"># platform.yaml</span><br/>
+                                    <span class="text-primary-400">apiVersion:</span> v1<br/>
+                                    <span class="text-primary-400">kind:</span> Platform<br/>
+                                    <span class="text-primary-400">name:</span> production
+                                </code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="relative">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0">
+                            <div class="w-12 h-12 bg-primary-600 rounded-full flex items-center justify-center text-white font-bold text-xl">
+                                2
+                            </div>
+                        </div>
+                        <div class="ml-6">
+                            <h3 class="text-2xl font-bold mb-3">Commit & Review</h3>
+                            <p class="text-gray-400 leading-relaxed">
+                                Push changes to Git and create pull requests. Sourceplane automatically validates configurations, runs compliance checks, and generates preview deployments for review.
+                            </p>
+                            <div class="mt-4 p-4 bg-dark-800 rounded-lg border border-dark-700">
+                                <div class="flex items-center text-sm">
+                                    <svg class="w-5 h-5 text-green-400 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span class="text-green-400">All checks passed</span>
+                                </div>
+                                <p class="text-gray-500 text-xs mt-2">Policy validation ✓ Security scan ✓</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="relative">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0">
+                            <div class="w-12 h-12 bg-primary-600 rounded-full flex items-center justify-center text-white font-bold text-xl">
+                                3
+                            </div>
+                        </div>
+                        <div class="ml-6">
+                            <h3 class="text-2xl font-bold mb-3">Deploy Automatically</h3>
+                            <p class="text-gray-400 leading-relaxed">
+                                Merge your PR and watch Sourceplane automatically sync your platform state. Rollback is as simple as reverting a commit. Full audit trail included.
+                            </p>
+                            <div class="mt-4 p-4 bg-dark-800 rounded-lg border border-dark-700">
+                                <div class="flex items-center text-sm">
+                                    <svg class="w-5 h-5 text-primary-400 mr-2 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                                    </svg>
+                                    <span class="text-primary-400">Syncing platform...</span>
+                                </div>
+                                <p class="text-gray-500 text-xs mt-2">Applying changes to production</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Benefits Section -->
+    <section id="benefits" class="py-20 px-4 sm:px-6 lg:px-8 bg-dark-900/50">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-4xl sm:text-5xl font-bold mb-6">
+                        Why Platform Teams
+                        <span class="gradient-text block mt-2">Choose Sourceplane</span>
+                    </h2>
+                    <p class="text-xl text-gray-400 mb-8 leading-relaxed">
+                        Modern platform engineering requires tools that match the pace of innovation while maintaining enterprise-grade reliability and security.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-6 h-6 bg-primary-600 rounded-full flex items-center justify-center mt-1">
+                                <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-xl font-bold mb-2">Reduce Operational Overhead</h3>
+                                <p class="text-gray-400">Eliminate manual deployments and configuration drift. Git becomes your single source of truth for all platform changes.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-6 h-6 bg-primary-600 rounded-full flex items-center justify-center mt-1">
+                                <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-xl font-bold mb-2">Accelerate Developer Velocity</h3>
+                                <p class="text-gray-400">Empower developers with self-service platform capabilities while maintaining governance and security standards.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-6 h-6 bg-primary-600 rounded-full flex items-center justify-center mt-1">
+                                <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-xl font-bold mb-2">Ensure Compliance & Security</h3>
+                                <p class="text-gray-400">Built-in audit trails, policy enforcement, and approval workflows ensure your platform meets regulatory requirements.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-6 h-6 bg-primary-600 rounded-full flex items-center justify-center mt-1">
+                                <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-xl font-bold mb-2">Scale with Confidence</h3>
+                                <p class="text-gray-400">Proven architecture that scales from startup to enterprise. Manage hundreds of services and thousands of resources.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lg:pl-12">
+                    <div class="relative">
+                        <!-- Stats Card -->
+                        <div class="bg-gradient-to-br from-dark-800 to-dark-900 border border-dark-700 rounded-2xl p-8 shadow-2xl">
+                            <div class="grid grid-cols-2 gap-8">
+                                <div class="text-center">
+                                    <div class="text-4xl font-bold gradient-text mb-2">10x</div>
+                                    <div class="text-gray-400 text-sm">Faster Deployments</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-4xl font-bold gradient-text mb-2">99.9%</div>
+                                    <div class="text-gray-400 text-sm">Platform Uptime</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-4xl font-bold gradient-text mb-2">-60%</div>
+                                    <div class="text-gray-400 text-sm">Ops Overhead</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-4xl font-bold gradient-text mb-2">100%</div>
+                                    <div class="text-gray-400 text-sm">Audit Coverage</div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-8 pt-8 border-t border-dark-700">
+                                <blockquote class="text-gray-300 italic">
+                                    "Sourceplane transformed how we manage our platform. What used to take days now takes minutes."
+                                </blockquote>
+                                <div class="mt-4 flex items-center">
+                                    <div class="w-10 h-10 bg-primary-600 rounded-full flex items-center justify-center text-white font-bold">
+                                        JS
+                                    </div>
+                                    <div class="ml-3">
+                                        <div class="font-semibold">Jane Smith</div>
+                                        <div class="text-sm text-gray-500">Platform Lead, TechCorp</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section id="get-started" class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="gradient-bg rounded-3xl p-12 shadow-2xl">
+                <h2 class="text-4xl sm:text-5xl font-bold mb-6 text-white">
+                    Ready to Transform Your Platform?
+                </h2>
+                <p class="text-xl text-blue-100 mb-8 leading-relaxed">
+                    Join forward-thinking platform teams using Git-native workflows to build and scale cloud-native infrastructure.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a href="https://github.com/sourceplane" target="_blank" rel="noopener" class="w-full sm:w-auto px-8 py-4 bg-white text-primary-900 hover:bg-gray-100 rounded-lg font-semibold text-lg transition-all transform hover:scale-105 shadow-lg">
+                        View on GitHub
+                    </a>
+                    <a href="https://sourceplane.ai/docs" target="_blank" rel="noopener" class="w-full sm:w-auto px-8 py-4 bg-primary-800 hover:bg-primary-700 text-white border border-primary-600 rounded-lg font-semibold text-lg transition-all">
+                        Read Documentation
+                    </a>
+                </div>
+                
+                <div class="mt-8 text-blue-100 text-sm">
+                    <p>Open source and community-driven • MIT License</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-dark-900 border-t border-dark-700 py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <!-- Company Info -->
+                <div class="col-span-2 md:col-span-1">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <svg class="w-8 h-8 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        <span class="text-xl font-bold">Sourceplane</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-4">
+                        Git-native platform control plane for modern cloud-native teams.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="https://github.com/sourceplane" target="_blank" rel="noopener" class="text-gray-400 hover:text-primary-400 transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/>
+                            </svg>
+                        </a>
+                        <a href="https://twitter.com/sourceplane" target="_blank" rel="noopener" class="text-gray-400 hover:text-primary-400 transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"/>
+                            </svg>
+                        </a>
+                        <a href="https://linkedin.com/company/sourceplane" target="_blank" rel="noopener" class="text-gray-400 hover:text-primary-400 transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Product Links -->
+                <div>
+                    <h3 class="font-semibold mb-4">Product</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#features" class="text-gray-400 hover:text-primary-400 transition-colors">Features</a></li>
+                        <li><a href="#how-it-works" class="text-gray-400 hover:text-primary-400 transition-colors">How It Works</a></li>
+                        <li><a href="#benefits" class="text-gray-400 hover:text-primary-400 transition-colors">Benefits</a></li>
+                        <li><a href="https://sourceplane.ai/pricing" class="text-gray-400 hover:text-primary-400 transition-colors">Pricing</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Resources Links -->
+                <div>
+                    <h3 class="font-semibold mb-4">Resources</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="https://sourceplane.ai/docs" class="text-gray-400 hover:text-primary-400 transition-colors">Documentation</a></li>
+                        <li><a href="https://sourceplane.ai/blog" class="text-gray-400 hover:text-primary-400 transition-colors">Blog</a></li>
+                        <li><a href="https://sourceplane.ai/guides" class="text-gray-400 hover:text-primary-400 transition-colors">Guides</a></li>
+                        <li><a href="https://github.com/sourceplane/examples" class="text-gray-400 hover:text-primary-400 transition-colors">Examples</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Company Links -->
+                <div>
+                    <h3 class="font-semibold mb-4">Company</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="https://sourceplane.ai/about" class="text-gray-400 hover:text-primary-400 transition-colors">About</a></li>
+                        <li><a href="https://sourceplane.ai/careers" class="text-gray-400 hover:text-primary-400 transition-colors">Careers</a></li>
+                        <li><a href="https://sourceplane.ai/contact" class="text-gray-400 hover:text-primary-400 transition-colors">Contact</a></li>
+                        <li><a href="https://sourceplane.ai/privacy" class="text-gray-400 hover:text-primary-400 transition-colors">Privacy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-dark-700 pt-8 text-center text-sm text-gray-500">
+                <p>&copy; 2026 Sourceplane. All rights reserved. Built with ❤️ for platform engineers.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Minimal JavaScript for interactivity -->
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Close mobile menu when clicking on a link
+        const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Add scroll-based header shadow
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                nav.classList.add('shadow-lg');
+            } else {
+                nav.classList.remove('shadow-lg');
+            }
+        });
+    </script>
+</body>
+</html>
