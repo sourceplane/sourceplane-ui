@@ -1,0 +1,21 @@
+{
+  "name": "sourceplane-website",
+  "version": "1.0.0",
+  "description": "Modern static website for Sourceplane Platform - Git-native control plane for cloud-native platforms",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python -m http.server 3000",
+    "build": "echo 'Static site - no build step needed'",
+    "deploy": "wrangler pages deploy ."
+  },
+  "keywords": [
+    "sourceplane",
+    "platform-engineering",
+    "gitops",
+    "cloud-native",
+    "kubernetes",
+    "microservices"
+  ],
+  "author": "Sourceplane Team",
+  "license": "MIT"
+}

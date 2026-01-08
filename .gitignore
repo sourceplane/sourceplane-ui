@@ -19,6 +19,23 @@ desktop.ini
 .settings/
 *.sublime-*
 
+# Dependencies
+node_modules/
+*.log
+
+# Environment
+.env
+.env.local
+
+# Build outputs
+dist/
+build/
+.cache
+
+# Cloudflare
+wrangler.toml
+_routes.json
+
 # Temporary Files
 *.log
 *.tmp

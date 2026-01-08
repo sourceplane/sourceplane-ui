@@ -1,0 +1,22 @@
+# Cloudflare Pages Configuration
+
+# Cache rules for optimal performance
+[[rules]]
+type = "CompiledContentType"
+targets = ["text/html"]
+max_age = 0
+cache_on_cookie = ["session"]
+
+# Static assets - cache longer
+[[rules]]
+type = "CompiledContentType"
+targets = ["text/css", "application/javascript", "image/*"]
+max_age = 31536000
+
+# Pretty URLs - serve index.html for directories
+[build]
+command = "echo 'Static site - no build required'"
+watch_paths = []
+
+[env.production]
+name = "sourceplane"
