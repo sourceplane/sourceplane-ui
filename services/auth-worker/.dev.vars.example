@@ -1,0 +1,9 @@
+# Local development environment variables for auth-worker
+# Copy this file to .dev.vars and fill in actual values
+# NEVER commit .dev.vars to git
+
+GOOGLE_CLIENT_ID=your-google-client-id.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=your-google-client-secret
+
+GITHUB_CLIENT_ID=your-github-client-id
+GITHUB_CLIENT_SECRET=your-github-client-secret

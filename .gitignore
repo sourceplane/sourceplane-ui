@@ -23,9 +23,12 @@ desktop.ini
 node_modules/
 *.log
 
-# Environment
+# Environment & Secrets
 .env
 .env.local
+.dev.vars
+.dev.vars.example.local
+secrets/
 
 # Build outputs
 dist/
@@ -33,8 +36,7 @@ build/
 .cache
 
 # Cloudflare
-wrangler.toml
-_routes.json
+.wrangler/
 
 # Temporary Files
 *.log
@@ -47,6 +49,7 @@ temp/
 node_modules/
 package-lock.json
 yarn.lock
+
 
 # Build outputs (if any are added later)
 dist/

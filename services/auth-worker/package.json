@@ -1,0 +1,21 @@
+{
+  "name": "@sourceplane/auth-worker",
+  "version": "1.0.0",
+  "description": "Cloudflare Workers OIDC OAuth authentication service with tenancy support",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "wrangler dev",
+    "build": "esbuild src/index.ts --bundle --outfile=dist/index.js --target=es2020 --format=esm",
+    "deploy": "npm run build && wrangler deploy",
+    "deploy:production": "npm run build && wrangler deploy --env production"
+  },
+  "dependencies": {
+    "nanoid": "^4.0.2"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20231218.0",
+    "esbuild": "^0.19.11",
+    "typescript": "^5.3.3",
+    "wrangler": "^3.26.0"
+  }
+}

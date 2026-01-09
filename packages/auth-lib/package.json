@@ -1,0 +1,25 @@
+{
+  "name": "@sourceplane/auth-lib",
+  "version": "1.0.0",
+  "description": "Shared authentication library for Sourceplane",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch"
+  },
+  "dependencies": {
+    "zustand": "^4.4.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3"
+  }
+}

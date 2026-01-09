@@ -1,0 +1,22 @@
+{
+  "name": "@sourceplane/landing-page",
+  "version": "1.0.0",
+  "description": "Static landing page for Sourceplane - Git-native control plane for cloud-native platforms",
+  "type": "module",
+  "main": "dist/index.html",
+  "scripts": {
+    "dev": "python3 -m http.server 3001 --directory .",
+    "build": "mkdir -p dist && cp index.html dist/index.html",
+    "preview": "python3 -m http.server 3001 --directory dist"
+  },
+  "keywords": [
+    "sourceplane",
+    "platform-engineering",
+    "gitops",
+    "cloud-native",
+    "kubernetes",
+    "microservices"
+  ],
+  "author": "Sourceplane Team",
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+name = "sourceplane-console"
+type = "javascript"
+compatibility_date = "2024-12-10"
+
+# Build output directory
+dir = "dist"
+
+# Build configuration
+[build]
+command = "npm run build"
+
+# Production environment
+[env.production]
+name = "sourceplane-console"
+routes = [
+  { pattern = "console.sourceplane.ai", zone_name = "sourceplane.ai" },
+  { pattern = "console.sourceplane.ai/*", zone_name = "sourceplane.ai" }
+]
+vars = { VITE_AUTH_API = "https://auth.sourceplane.ai", VITE_APP_URL = "https://console.sourceplane.ai" }
+
+# Staging environment
+[env.staging]
+name = "sourceplane-console-staging"
+routes = [
+  { pattern = "staging-console.sourceplane.ai", zone_name = "sourceplane.ai" },
+  { pattern = "staging-console.sourceplane.ai/*", zone_name = "sourceplane.ai" }
+]
+vars = { VITE_AUTH_API = "https://staging-auth.sourceplane.ai", VITE_APP_URL = "https://staging-console.sourceplane.ai" }

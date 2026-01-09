@@ -1,12 +1,22 @@
 {
-  "name": "sourceplane-website",
+  "name": "sourceplane-monorepo",
   "version": "1.0.0",
-  "description": "Modern static website for Sourceplane Platform - Git-native control plane for cloud-native platforms",
-  "main": "index.html",
+  "description": "Sourceplane Platform - Git-native control plane for cloud-native platforms",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "services/*"
+  ],
   "scripts": {
-    "dev": "python -m http.server 3000",
-    "build": "echo 'Static site - no build step needed'",
-    "deploy": "wrangler pages deploy ."
+    "dev": "concurrently \"npm run dev -w @sourceplane/landing-page\" \"npm run dev -w @sourceplane/auth-frontend\" \"npm run dev -w @sourceplane/auth-worker\"",
+    "build": "npm run build -w @sourceplane/landing-page && npm run build -w @sourceplane/auth-frontend && npm run build -w @sourceplane/auth-worker",
+    "build:landing": "npm run build -w @sourceplane/landing-page",
+    "build:auth-frontend": "npm run build -w @sourceplane/auth-frontend",
+    "build:auth-worker": "npm run build -w @sourceplane/auth-worker",
+    "deploy": "npm run build && wrangler pages deploy --project-name=sourceplane-landing apps/landing-page/dist && wrangler deploy -w @sourceplane/auth-worker",
+    "deploy:landing": "npm run build:landing && wrangler pages deploy --project-name=sourceplane-landing apps/landing-page/dist",
+    "deploy:auth": "npm run build:auth-worker && wrangler deploy -w @sourceplane/auth-worker"
   },
   "keywords": [
     "sourceplane",
@@ -17,5 +27,9 @@
     "microservices"
   ],
   "author": "Sourceplane Team",
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "wrangler": "^3.26.0"
+  }
 }
