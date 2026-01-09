@@ -1,0 +1,60 @@
+name = "sourceplane-auth-worker"
+main = "src/index.ts"
+compatibility_date = "2024-12-10"
+workers_dev = true
+
+# Default KV bindings for workers.dev
+[[kv_namespaces]]
+binding = "SESSIONS"
+id = "180b634fa5ce4583b1099e440c6d98c9"
+
+[[kv_namespaces]]
+binding = "TENANTS"
+id = "6147a26ef68948318f05df8cfde3f0a4"
+
+[[kv_namespaces]]
+binding = "USERS"
+id = "e86552d6809446d4949dddf30fefec7f"
+
+# Production environment
+[env.production]
+name = "sourceplane-auth-worker"
+routes = [
+  { pattern = "auth.sourceplane.ai/*", zone_name = "sourceplane.ai" }
+]
+vars = { API_URL = "https://auth.sourceplane.ai" }
+
+[[env.production.kv_namespaces]]
+binding = "SESSIONS"
+id = "180b634fa5ce4583b1099e440c6d98c9"
+
+[[env.production.kv_namespaces]]
+binding = "TENANTS"
+id = "6147a26ef68948318f05df8cfde3f0a4"
+
+[[env.production.kv_namespaces]]
+binding = "USERS"
+id = "e86552d6809446d4949dddf30fefec7f"
+
+# Staging environment
+[env.staging]
+name = "sourceplane-auth-worker-staging"
+routes = [
+  { pattern = "staging-auth.sourceplane.ai/*", zone_name = "sourceplane.ai" }
+]
+vars = { API_URL = "https://staging-auth.sourceplane.ai" }
+
+[[env.staging.kv_namespaces]]
+binding = "SESSIONS"
+id = "180b634fa5ce4583b1099e440c6d98c9"
+
+[[env.staging.kv_namespaces]]
+binding = "TENANTS"
+id = "6147a26ef68948318f05df8cfde3f0a4"
+
+[[env.staging.kv_namespaces]]
+binding = "USERS"
+id = "e86552d6809446d4949dddf30fefec7f"
+
+# Development environment uses .dev.vars
+

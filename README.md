@@ -1,247 +1,318 @@
-# Sourceplane Platform - Modern Static Website
+# Sourceplane UI Platform
 
-A modern, high-performance static website for Sourceplane, built with HTML and Tailwind CSS, deployable on Cloudflare Pages.
+Modern SaaS monorepo for Sourceplane - Git-native control plane for cloud-native platforms.
 
-## Overview
-
-Sourceplane is a **Git-native platform control plane** for designing and evolving cloud-native platforms using Git repositories as the source of truth.
-
-This website showcases:
-- **Hero Section**: Git-native control plane for cloud-native platforms
-- **Concept**: Platform composed of Git repos (Services, Infra, CI/CD, Environments)
-- **How It Works**: Design → Generate repos → Evolve via Git & PRs (AI-assisted)
-- **Why Sourceplane**: Git-first, no lock-in, platform engineering focused
-- **Planned Features**: Roadmap and upcoming capabilities
-- **Professional Footer**: Links and contact information
-
-## Features
-
-✨ **Modern Design**
-- Dark-mode first aesthetic
-- Clean, developer-focused interface
-- Subtle gradients and monospace accents
-- Fully responsive (mobile, tablet, desktop)
-
-⚡ **Performance**
-- 100% static HTML/CSS/JavaScript
-- Tailwind CSS via CDN
-- Minimal JavaScript (< 2KB gzipped)
-- Fast load times and excellent Lighthouse scores
-- SEO-optimized with meta tags and semantic HTML
-
-🔧 **Developer Experience**
-- Zero build step required
-- Easy to customize and maintain
-- Uses Tailwind CSS for rapid styling
-- Smooth scroll navigation
-- Hover effects and transitions
-
-## Project Structure
+## 📦 Project Structure
 
 ```
-.
-├── index.html              # Main website (single-page)
-├── package.json            # Node.js package configuration
-├── wrangler.toml           # Cloudflare Pages configuration
-├── _routes.json            # Cloudflare routing rules
-├── README.md               # This file
-├── .gitignore              # Git ignore rules
-└── .git/                   # Git repository
+sourceplane-ui/
+├── apps/
+│   ├── landing-page/          # Marketing landing page (Static HTML)
+│   └── auth-frontend/         # Authentication console (React + Vite)
+├── services/
+│   └── auth-worker/           # OAuth worker (Cloudflare Workers)
+├── packages/
+│   └── auth-lib/              # Shared authentication library
+├── package.json               # Root monorepo config
+├── wrangler.toml              # Multi-app deployment
+├── deploy.sh                  # Deployment automation
+├── build.sh                   # Build automation
+├── dev.sh                     # Development startup
+└── README.md                  # This file
 ```
 
-## Getting Started
+## 🚀 Quick Start
 
-### Local Development
+### Development
 
 ```bash
-# Using Python's built-in server (macOS/Linux)
-python3 -m http.server 3000
+# Install dependencies
+npm install
 
-# Or using Node.js
-npx http-server -p 3000
+# Start all services
+./dev.sh
 
-# Visit http://localhost:3000 in your browser
+# Services available at:
+# - Landing Page: http://localhost:3001
+# - Auth Frontend: http://localhost:3000
+# - Auth Worker: http://localhost:8787
 ```
 
-The website will be available at `http://localhost:3000`.
-
-### Cloudflare Pages Deployment
-
-#### Option 1: Using Wrangler CLI (Recommended)
+### Build
 
 ```bash
-# Install Wrangler
-npm install -g wrangler
+# Build all apps
+./build.sh
 
-# Authenticate with Cloudflare
-wrangler login
-
-# Deploy to Cloudflare Pages
-wrangler pages deploy .
+# Or build individual apps
+npm run build:landing
+npm run build:auth-frontend
+npm run build:auth-worker
 ```
 
-#### Option 2: GitHub Integration
+### Deploy
 
-1. Push this repository to GitHub
-2. Log in to Cloudflare Dashboard
-3. Go to **Pages** → **Create a project**
-4. Select your GitHub repository
-5. Select branch to deploy (usually `main`)
-6. Build configuration:
-   - **Build command**: (leave empty or `echo 'Static site'`)
-   - **Build output directory**: `.`
-7. Click **Save and deploy**
+```bash
+# Deploy to staging (default)
+./deploy.sh
 
-### Custom Domain
+# Deploy to production
+ENVIRONMENT=production ./deploy.sh
 
-After deployment, connect your custom domain:
-
-1. In Cloudflare Dashboard, go to **Pages** → Your project
-2. Go to **Custom domains**
-3. Add your domain (e.g., `sourceplane.ai`)
-4. Update your domain's nameservers to Cloudflare
-
-## Customization
-
-### Updating Content
-
-Edit `index.html` to modify:
-- Hero message
-- Navigation links
-- Section content
-- Contact information
-- Social media links
-
-### Styling
-
-All styles are inline using Tailwind CSS. Key color variables:
-
-```html
-<!-- Primary colors -->
-from-emerald-400 to-emerald-600  <!-- Green -->
-from-blue-400 to-blue-600         <!-- Blue -->
-from-purple-400 to-purple-600     <!-- Purple -->
-from-amber-400 to-amber-600       <!-- Amber -->
+# Deploy specific apps
+npm run deploy:landing
+npm run deploy:auth
 ```
 
-### Tailwind Configuration
+## 🌐 Applications
 
-The site uses Tailwind's CDN with a custom configuration in `<script>` tag:
+### Landing Page (`apps/landing-page/`)
 
-```javascript
-tailwind.config = {
-    darkMode: 'class',
-    theme: {
-        extend: {
-            colors: {
-                slate: {
-                    950: '#03071e',
-                }
-            },
-            backgroundImage: {
-                'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-            }
-        }
-    }
+**Tech Stack:** Static HTML, Tailwind CSS, Vanilla JavaScript
+
+**Features:**
+- Modern SaaS UI with dark theme
+- Navigation with login link
+- Hero section with CTAs
+- Feature showcase
+- Responsive design
+
+**Deployment:** Cloudflare Pages
+- Production: https://sourceplane.ai
+- Staging: https://staging.sourceplane.ai
+
+**Links to Console:**
+- Navigation: "Login to Console" button
+- Hero: "Access Console" CTA
+- CTA Section: "Start Building Now" button
+
+### Auth Frontend (`apps/auth-frontend/`)
+
+**Tech Stack:** React 18, Vite, TypeScript, Tailwind CSS
+
+**Features:**
+- OAuth2 OIDC authentication
+- Protected routes
+- Session management
+- Multi-provider support (Google, GitHub)
+
+**Deployment:** Cloudflare Pages
+- Production: https://console.sourceplane.ai
+- Staging: https://staging-console.sourceplane.ai
+
+### Auth Worker (`services/auth-worker/`)
+
+**Tech Stack:** TypeScript, Cloudflare Workers, D1 Database, KV Storage
+
+**Features:**
+- OAuth2 authorization endpoint
+- Session management
+- Tenant isolation
+- JWT token generation
+
+**Deployment:** Cloudflare Workers
+- Production: https://auth.sourceplane.ai
+- Staging: https://staging-auth.sourceplane.ai
+
+## 📊 Architecture
+
+```
+Landing Page (sourceplane.ai)
+├── Login Links → Auth Frontend (console.sourceplane.ai)
+└── CTA Buttons → GitHub
+
+Auth Frontend (console.sourceplane.ai)
+├── OAuth Flow → Auth Worker (auth.sourceplane.ai)
+├── Session Management → KV Storage
+└── Dashboard → Protected Routes
+```
+
+## 🛠️ Available Scripts
+
+### Development
+```bash
+./dev.sh                        # Start all services
+npm run dev                     # Alternative
+
+npm run dev -w @sourceplane/landing-page    # Landing page only
+npm run dev -w @sourceplane/auth-frontend   # Auth frontend only
+```
+
+### Build
+```bash
+./build.sh                      # Build all apps
+npm run build                   # Alternative
+
+npm run build:landing           # Landing page only
+npm run build:auth-frontend     # Auth frontend only
+npm run build:auth-worker       # Auth worker only
+```
+
+### Deploy
+```bash
+./deploy.sh                     # Deploy to staging
+ENVIRONMENT=production ./deploy.sh   # Deploy to production
+
+npm run deploy:landing          # Landing page only
+npm run deploy:auth             # Auth services only
+```
+
+## 📝 Environment Variables
+
+### Landing Page
+No environment variables required (static HTML).
+
+### Auth Frontend (`.env.local`)
+```
+VITE_API_URL=https://auth.sourceplane.ai
+VITE_FRONTEND_URL=https://console.sourceplane.ai
+```
+
+### Auth Worker (`wrangler.toml`)
+```toml
+[env.production]
+vars = { 
+  ENVIRONMENT = "production",
+  GOOGLE_CLIENT_ID = "your-client-id",
+  GOOGLE_CLIENT_SECRET = "your-secret",
+  GITHUB_CLIENT_ID = "your-client-id",
+  GITHUB_CLIENT_SECRET = "your-secret",
+  FRONTEND_URL = "https://console.sourceplane.ai",
+  API_URL = "https://auth.sourceplane.ai"
 }
 ```
 
-## Performance Metrics
+## 🔐 Prerequisites for Deployment
 
-- **Page Size**: ~25KB (HTML + inline CSS)
-- **Load Time**: < 500ms on 3G (typical)
-- **Lighthouse Score**: 95+ (Performance)
-- **SEO Score**: 100
-- **Mobile Friendly**: Yes
+1. **Cloudflare Account** with:
+   - Cloudflare Pages projects
+   - Cloudflare Workers access
+   - D1 Database
+   - KV Namespace access
 
-## SEO Optimization
+2. **Wrangler CLI**
+   ```bash
+   npm install -g wrangler@latest
+   wrangler login
+   ```
 
-- ✅ Semantic HTML5 structure
-- ✅ Meta tags for Open Graph and Twitter Card
-- ✅ Descriptive page title and meta description
-- ✅ Responsive viewport configuration
-- ✅ Smooth scroll behavior
-- ✅ Accessibility-friendly markup
+3. **OAuth Credentials**
+   - Google OAuth Client ID/Secret
+   - GitHub OAuth Client ID/Secret (optional)
 
-## Browser Support
+## 📋 Deployment Checklist
 
-- Chrome/Edge 90+
-- Firefox 88+
-- Safari 14+
-- Mobile browsers (iOS Safari, Chrome Mobile)
+Before deploying:
 
-## Accessibility
+- [ ] All code committed to main branch
+- [ ] `npm install` runs without errors
+- [ ] `npm run build` completes successfully
+- [ ] Environment variables configured
+- [ ] Wrangler authenticated (`wrangler whoami`)
+- [ ] D1 database created and migrations complete
+- [ ] KV namespaces created with correct IDs
+- [ ] OAuth credentials configured
 
-- Semantic HTML structure
-- Proper heading hierarchy
-- Color contrast ratios meet WCAG standards
-- Keyboard navigation support
-- Smooth scroll behavior
+Verify after deployment:
 
-## Deployment Checklist
+- [ ] Landing page accessible at domain
+- [ ] Auth console reachable
+- [ ] Login flow works end-to-end
+- [ ] Error logs show no critical issues
+- [ ] All CTAs link correctly
 
-- [ ] Update `sourceplane.ai` domain DNS
-- [ ] Configure custom domain in Cloudflare Pages
-- [ ] Set up SSL/TLS (automatic with Cloudflare)
-- [ ] Enable caching rules
-- [ ] Configure redirects if needed
-- [ ] Set up monitoring/analytics
-- [ ] Test on multiple devices and browsers
-- [ ] Verify Lighthouse performance scores
+## 🐛 Troubleshooting
 
-## Tech Stack
+### "npm: command not found"
+Install Node.js from https://nodejs.org
 
-- **HTML5**: Semantic markup
-- **Tailwind CSS**: Utility-first CSS (via CDN)
-- **JavaScript**: Minimal (smooth scroll, navbar effects)
-- **Cloudflare Pages**: Static hosting
-- **Git**: Version control
+### "concurrently: command not found"
+Run `npm install` to install dev dependencies.
 
-## Performance Tips
+### Wrangler authentication fails
+```bash
+wrangler logout
+wrangler login
+```
 
-1. **Images**: If you add images, optimize them:
-   - Use WebP format
-   - Optimize file size (< 100KB each)
-   - Lazy load where applicable
+### Pages deployment fails
+- Check project name in `wrangler.toml` matches Cloudflare Pages
+- Ensure Pages project is created in Cloudflare Dashboard
+- Verify build command output has dist files
 
-2. **Caching**: Cloudflare automatically caches static assets
+### Worker deployment fails
+- Verify KV namespace IDs in `services/auth-worker/wrangler.toml`
+- Check D1 database ID is correct
+- Ensure environment variables are set
 
-3. **Monitoring**: Use Cloudflare Analytics to track performance
+### OAuth flow fails
+- Verify redirect URIs in OAuth provider settings match deployment URL
+- Check environment variables for client ID/secret
+- Review Worker logs in Cloudflare Dashboard
 
-## Contributing
+## 📊 Performance
 
-To contribute improvements:
+- Landing Page: < 50KB total
+- Auth Frontend: Code-split with lazy loading
+- Auth Worker: Edge computing with KV caching
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+## 🔒 Security
 
-## License
+- All secrets stored in environment variables
+- Never commit `.env` files
+- OAuth secrets rotated regularly
+- CORS headers properly configured
+- Rate limiting enabled on Workers
+- Database access restricted
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+## 📚 Development Workflow
 
-## Support
+1. **Create feature branch**
+   ```bash
+   git checkout -b feat/your-feature
+   ```
 
-For issues or questions:
+2. **Make changes** in relevant app directory
 
-- 📧 Email: `hello@sourceplane.ai`
-- 🐦 Twitter: `@sourceplane`
-- 💬 Discord: `discord.gg/sourceplane`
-- 🐙 GitHub: `github.com/sourceplane`
+3. **Test locally**
+   ```bash
+   npm run dev
+   ```
 
-## Roadmap
+4. **Build and verify**
+   ```bash
+   npm run build
+   ```
 
-This website will be enhanced with:
-- [ ] Blog/documentation integration
-- [ ] Interactive platform designer demo
-- [ ] Video tutorials
-- [ ] API documentation
-- [ ] Community showcase
+5. **Commit and push**
+   ```bash
+   git add .
+   git commit -m "feat: description"
+   git push origin feat/your-feature
+   ```
 
----
+6. **Create pull request** and get review
 
-**Sourceplane**: Git-native platform control plane for cloud-native platforms.
+7. **Merge and deploy**
+   ```bash
+   ENVIRONMENT=production ./deploy.sh
+   ```
 
-Built with ❤️ for platform engineers.
+## 📞 Support
+
+For issues:
+1. Check error logs in application
+2. Review Cloudflare Dashboard logs
+3. Verify environment configuration
+4. Check this README's troubleshooting section
+
+## 📄 License
+
+MIT - Sourceplane Team
+
+## 🔗 Links
+
+- **GitHub:** https://github.com/sourceplane
+- **Documentation:** https://github.com/sourceplane/docs
+- **Community:** https://discord.gg/sourceplane
+- **Email:** hello@sourceplane.ai
